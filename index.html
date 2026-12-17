@@ -187,6 +187,94 @@
     color: var(--muted);
     margin: -4px 0 10px;
   }
+
+  .btn {
+    background: #161B21;
+    border: 1px solid var(--panel-line);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 7px 12px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .btn:hover { border-color: #3a4656; }
+  .btn.primary { background: var(--cool); border-color: var(--cool); color: #0c1318; font-weight: 600; }
+  .btn.small { padding: 4px 9px; font-size: 12px; }
+  .btn.danger { color: #E07A6B; }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .link-btn { background: none; border: none; color: var(--cool); cursor: pointer; font-size: 13px; padding: 0; font-family: 'Inter', sans-serif; }
+
+  .ac-field, .ac-input {
+    background: #161B21;
+    border: 1px solid var(--panel-line);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+  }
+  .ac-input.num { width: 70px; }
+  .ac-input.txt { width: 100%; max-width: 260px; }
+
+  #auth-box { display: none; background: var(--panel); border: 1px solid var(--panel-line); border-radius: 14px; padding: 16px 20px; margin-bottom: 18px; }
+  #auth-box.shown { display: block; }
+  #auth-box form { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  #auth-box .ac-input { flex: 1; min-width: 150px; }
+  .auth-msg { font-size: 12px; color: #E07A6B; margin-top: 8px; min-height: 14px; }
+  .header-right { display: flex; align-items: center; gap: 14px; }
+
+  .ac-status {
+    background: #161B21;
+    border: 1px solid var(--panel-line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .ac-status .big { font-family: 'Space Grotesk', sans-serif; font-size: 17px; font-weight: 600; }
+  .ac-status .muted { color: var(--muted); }
+  .pill { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 99px; background: #262E38; color: var(--muted); margin-left: 6px; }
+  .pill.on { background: #1f3a2b; color: #6FCF8F; }
+  .pill.warn { background: #3d2f1c; color: var(--warm); }
+
+  .ac-section { margin-bottom: 16px; }
+  .ac-section h3 { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 600; margin: 0 0 8px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    background: #161B21; border: 1px solid var(--panel-line); color: var(--text);
+    border-radius: 99px; padding: 7px 14px; font-size: 13px; cursor: pointer; font-family: 'Inter', sans-serif;
+  }
+  .chip.active { border-color: var(--cool); color: var(--cool); }
+  .chip:disabled { opacity: .45; cursor: not-allowed; }
+  .toggle-row { display: flex; align-items: center; gap: 10px; font-size: 13px; margin-bottom: 8px; }
+  .toggle-row input { accent-color: var(--cool); width: 16px; height: 16px; }
+  .toggle-row .sub { color: var(--muted); font-size: 12px; }
+  .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+  .rule-box {
+    background: #161B21; border: 1px solid var(--panel-line); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 8px; display: flex; gap: 6px 8px; align-items: center; flex-wrap: wrap; font-size: 13px;
+  }
+  .rule-box .lbl { color: var(--muted); font-size: 12px; }
+  .day-chips { display: flex; gap: 4px; }
+  .day-chips button {
+    width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--panel-line);
+    background: #161B21; color: var(--muted); font-size: 11px; cursor: pointer; font-family: 'Inter', sans-serif;
+  }
+  .day-chips button.on { background: var(--cool); border-color: var(--cool); color: #0c1318; font-weight: 600; }
+  .locked { opacity: .5; pointer-events: none; }
+  .note { font-size: 12px; color: var(--muted); margin: 4px 0 10px; }
+  .dirty { color: var(--warm); font-size: 12px; margin-left: 8px; }
+  details.ac-details { margin-top: 6px; }
+  details.ac-details > summary { cursor: pointer; font-size: 13px; color: var(--cool); padding: 6px 0; }
+  #toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
+    background: #262E38; color: var(--text); padding: 10px 16px; border-radius: 10px;
+    font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .25s; max-width: 90vw; z-index: 10;
+  }
+  #toast.shown { opacity: 1; }
+
   .chart-holder { height: 220px; }
 
   .empty {
@@ -201,8 +289,20 @@
 <div class="wrap">
   <header>
     <h1>Climate Log</h1>
-    <div class="status-line"><span id="status-dot"></span><span id="status-text">Connecting&hellip;</span></div>
+    <div class="header-right">
+      <div class="status-line"><span id="status-dot"></span><span id="status-text">Connecting&hellip;</span></div>
+      <button class="link-btn" id="auth-toggle">Log in</button>
+    </div>
   </header>
+
+  <div id="auth-box">
+    <form id="auth-form">
+      <input class="ac-input" type="email" id="auth-email" placeholder="Email" autocomplete="username" required>
+      <input class="ac-input" type="password" id="auth-pass" placeholder="Password" autocomplete="current-password" required>
+      <button class="btn primary" type="submit">Log in</button>
+    </form>
+    <div class="auth-msg" id="auth-msg"></div>
+  </div>
 
   <div class="hero">
     <div class="hero-cell">
@@ -216,6 +316,71 @@
   </div>
   <div class="live-badge" id="live-badge" style="display:none;">
     <span class="dot"></span> Live (updating every second)
+  </div>
+
+  <div class="panel" id="ac-panel">
+    <div class="panel-head">
+      <h2>AC control</h2>
+      <div class="panel-stats" id="ac-login-hint">Log in to change settings</div>
+    </div>
+
+    <div class="ac-status" id="ac-status">Waiting for the sensor&hellip;</div>
+
+    <div id="ac-controls" class="locked">
+      <div class="ac-section">
+        <h3>Profile</h3>
+        <div class="chips" id="profile-chips"></div>
+        <div class="row" style="margin-top:10px;">
+          <button class="btn small" id="back-to-schedule">Back to schedule</button>
+          <span class="note" style="margin:0;" id="profile-note"></span>
+        </div>
+      </div>
+
+      <div class="ac-section">
+        <h3>Switches</h3>
+        <label class="toggle-row"><input type="checkbox" id="sw-enabled"> <span>AC control active <span class="sub">(off = paused, the ESP32 sends nothing)</span></span></label>
+        <label class="toggle-row"><input type="checkbox" id="sw-schedule"> <span>Use the schedule</span></label>
+        <label class="toggle-row"><input type="checkbox" id="sw-override"> <span>Let the schedule override my manual pick <span class="sub">(off = my pick stays until I choose &ldquo;Back to schedule&rdquo;)</span></span></label>
+        <div class="row">
+          <span class="lbl" style="font-size:13px;">Min gap between on/off commands</span>
+          <select class="ac-field" id="sel-gap">
+            <option value="60">1 min</option>
+            <option value="120">2 min</option>
+            <option value="180">3 min</option>
+            <option value="300">5 min</option>
+            <option value="600">10 min</option>
+            <option value="900">15 min</option>
+          </select>
+        </div>
+      </div>
+
+      <details class="ac-details" id="editor-details">
+        <summary>Edit profiles &amp; rules</summary>
+        <div class="note">A profile is a starting AC state plus rules. A rule fires while its condition is true; the gap between an &ldquo;on&rdquo; and an &ldquo;off&rdquo; threshold is the hysteresis (e.g. off at &le; 21.5, on at &ge; 22.5). Between them the AC just stays as it is.</div>
+        <div class="row">
+          <select class="ac-field" id="edit-profile-select"></select>
+          <button class="btn small" id="add-profile">+ New profile</button>
+          <button class="btn small danger" id="del-profile">Delete</button>
+        </div>
+        <div id="profile-editor"></div>
+      </details>
+
+      <details class="ac-details" id="schedule-details">
+        <summary>Edit schedule</summary>
+        <div class="note">Times are Trinidad time. Each slot switches to its profile at that time on the chosen days and holds until the next slot.</div>
+        <div class="row">
+          <span class="lbl" style="font-size:13px;">Profile when no slot applies</span>
+          <select class="ac-field" id="default-profile-select"></select>
+        </div>
+        <div id="schedule-editor"></div>
+        <button class="btn small" id="add-slot">+ Add slot</button>
+      </details>
+
+      <div class="row" style="margin-top:14px;">
+        <button class="btn primary" id="save-config">Save profiles &amp; schedule</button>
+        <span class="dirty" id="dirty-flag" style="display:none;">Unsaved changes</span>
+      </div>
+    </div>
   </div>
 
   <div class="range-row">
@@ -232,7 +397,7 @@
     </select>
     <input type="date" id="date-from">
     <input type="date" id="date-to">
-    <select id="interval-select" title="How often the sensor logs to the graphs">
+    <select id="interval-select" disabled title="How often the sensor logs to the graphs">
       <option value="30">Log every 30s</option>
       <option value="60">Log every 1 min</option>
       <option value="120" selected>Log every 2 min</option>
@@ -261,6 +426,7 @@
     <div class="chart-holder"><canvas id="humidity-chart"></canvas></div>
   </div>
 </div>
+<div id="toast"></div>
 
 <script>
 // ---------- CONFIG: fill in your Supabase project details ----------
@@ -348,10 +514,19 @@ function initCharts() {
   humidityChart = new Chart(document.getElementById('humidity-chart'), chartBaseOptions('#4FA8C4', '%', () => tempChart));
 
   resetZoomBtn.addEventListener('click', () => {
-    tempChart.resetZoom();
-    humidityChart.resetZoom();
+    clearZoom(tempChart);
+    clearZoom(humidityChart);
     resetZoomBtn.classList.remove('shown');
   });
+}
+
+// chart.resetZoom() from the zoom plugin remembers stale bounds once the
+// underlying data size changes (e.g. switching from a 1h to an 8h range) -
+// clearing the scale bounds directly avoids that.
+function clearZoom(chart) {
+  delete chart.options.scales.x.min;
+  delete chart.options.scales.x.max;
+  chart.update();
 }
 
 const RANGE_HOURS = { '1h': 1, '2h': 2, '4h': 4, '8h': 8, '12h': 12, '24h': 24, '7d': 24 * 7, '30d': 24 * 30 };
@@ -413,13 +588,11 @@ async function loadReadings() {
 
   tempChart.data.labels = labels;
   tempChart.data.datasets[0].data = temps;
-  tempChart.resetZoom();
-  tempChart.update();
+  clearZoom(tempChart);
 
   humidityChart.data.labels = labels;
   humidityChart.data.datasets[0].data = humidities;
-  humidityChart.resetZoom();
-  humidityChart.update();
+  clearZoom(humidityChart);
 
   resetZoomBtn.classList.remove('shown');
 
@@ -446,20 +619,404 @@ rangeSelect.addEventListener('change', () => {
 dateFrom.addEventListener('change', loadReadings);
 dateTo.addEventListener('change', loadReadings);
 
+const intervalSelect = document.getElementById('interval-select');
+
+// ---------- Helpers ----------
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function toast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('shown');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('shown'), 3200);
+}
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids) e.append(kid);
+  return e;
+}
+function selectEl(options, value, onchange) {
+  const s = el('select', { class: 'ac-field' });
+  for (const [v, label] of options) s.append(el('option', { value: v }, label));
+  s.value = value;
+  s.addEventListener('change', () => onchange(s.value));
+  return s;
+}
+
+// ---------- Auth (needed to change anything; viewing stays open) ----------
+let loggedIn = false;
+const authBox = document.getElementById('auth-box');
+const authToggle = document.getElementById('auth-toggle');
+const authMsg = document.getElementById('auth-msg');
+
+function applyAuthState(session) {
+  loggedIn = !!session;
+  authToggle.textContent = loggedIn ? 'Log out' : 'Log in';
+  document.getElementById('ac-controls').classList.toggle('locked', !loggedIn);
+  document.getElementById('ac-login-hint').style.display = loggedIn ? 'none' : '';
+  intervalSelect.disabled = !loggedIn;
+  if (loggedIn) authBox.classList.remove('shown');
+}
+
+authToggle.addEventListener('click', async () => {
+  if (loggedIn) { await sb.auth.signOut(); return; }
+  authBox.classList.toggle('shown');
+});
+document.getElementById('auth-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  authMsg.textContent = '';
+  const { error } = await sb.auth.signInWithPassword({
+    email: document.getElementById('auth-email').value.trim(),
+    password: document.getElementById('auth-pass').value,
+  });
+  if (error) authMsg.textContent = error.message;
+  else document.getElementById('auth-pass').value = '';
+});
+sb.auth.onAuthStateChange((_evt, session) => applyAuthState(session));
+
+// ---------- AC config ----------
+const MODE_OPTS = [['cool', 'Cool'], ['dry', 'Dry'], ['fan', 'Fan only'], ['heat', 'Heat'], ['auto', 'Auto']];
+const FAN_OPTS = [['auto', 'Fan auto'], ['low', 'Fan low'], ['medium', 'Fan medium'], ['high', 'Fan high']];
+const DAY_NAMES = ['S', 'M', 'T', 'W', 'T', 'F', 'S']; // 0 = Sunday
+
+let saved = null;   // last config known to be in the database
+let draft = null;   // working copy of profiles/schedule being edited
+let editIdx = 0;
+let liveAc = null;
+let dirty = false;
+
+const clone = (o) => JSON.parse(JSON.stringify(o));
+
+function setDirty(v) {
+  dirty = v;
+  document.getElementById('dirty-flag').style.display = v ? 'inline' : 'none';
+}
+
+async function fetchConfig() {
+  const { data, error } = await sb.from('ac_config').select('version, config').eq('device_id', DEVICE_ID).maybeSingle();
+  if (error || !data) { console.error(error); return null; }
+  return data;
+}
+
+async function writeConfig(cfg) {
+  const { data, error } = await sb.from('ac_config').update({ config: cfg }).eq('device_id', DEVICE_ID).select();
+  if (error || !data || !data.length) {
+    console.error(error);
+    toast('Could not save. Are you logged in?');
+    return false;
+  }
+  return true;
+}
+
+// Quick switches: reload the latest config, change one thing, write it back.
+async function patchConfig(fn) {
+  const row = await fetchConfig();
+  if (!row) { toast('Could not load the current config'); return; }
+  const c = row.config;
+  fn(c);
+  if (await writeConfig(c)) {
+    saved = c;
+    if (draft) {
+      for (const k of ['control_enabled', 'schedule_enabled', 'schedule_overrides_manual', 'min_gap_seconds', 'manual_profile', 'manual_set_at']) draft[k] = c[k];
+    }
+    renderQuick();
+    toast('Saved. The ESP32 picks it up within about 5 seconds.');
+  } else {
+    renderQuick();
+  }
+}
+
+async function loadAcConfig() {
+  const row = await fetchConfig();
+  if (!row) return;
+  saved = row.config;
+  if (!draft || !dirty) draft = clone(saved);
+  if (editIdx >= draft.profiles.length) editIdx = 0;
+  renderQuick();
+  renderEditor();
+  renderSchedule();
+}
+
+// ---------- Status (live from the ESP32) ----------
+function renderStatus() {
+  const box = document.getElementById('ac-status');
+  if (!liveAc) { box.textContent = 'Waiting for the sensor\u2026'; return; }
+  const a = liveAc;
+  const parts = [];
+  const srcLabel = { manual: 'manual pick', schedule: 'schedule', default: 'default' }[a.source] || a.source;
+
+  const head = el('div', { class: 'big' }, a.profile ? `${a.profile}` : 'No profile yet');
+  if (a.profile) head.append(el('span', { class: 'pill' }, srcLabel));
+  head.append(el('span', { class: 'pill ' + (a.control ? 'on' : 'warn') }, a.control ? 'Control active' : 'Paused'));
+  box.replaceChildren(head);
+
+  let state;
+  if (!a.sent) state = 'No IR command sent since the ESP32 started.';
+  else if (!a.power) state = 'AC last told: OFF';
+  else state = `AC last told: ON \u00b7 ${a.mode} \u00b7 ${Number(a.temp).toFixed(1)}\u00b0C \u00b7 fan ${a.fan}`;
+  box.append(el('div', { class: 'muted' }, state + ' (IR is one-way, so this is what was sent, not confirmed)'));
+
+  if (a.control && a.pending && a.cooldown > 0) {
+    box.append(el('div', { class: 'muted' }, `Power change waiting on the minimum gap: ${a.cooldown}s left`));
+  }
+  if (!a.control) box.append(el('div', { class: 'muted' }, 'Paused: the ESP32 is tracking temperature but not sending anything to the AC.'));
+  if (!a.time_ok) box.append(el('div', { class: 'muted' }, 'Clock not synced yet, so schedule slots are ignored for now.'));
+}
+
+// ---------- Quick controls ----------
+function renderQuick() {
+  if (!saved) return;
+  const chips = document.getElementById('profile-chips');
+  const manual = saved.manual_profile;
+  const activeIdx = liveAc ? liveAc.profile_idx : (manual ?? saved.default_profile ?? 0);
+  chips.replaceChildren(...saved.profiles.map((p, i) =>
+    el('button', {
+      class: 'chip' + (i === activeIdx ? ' active' : ''),
+      onclick: () => patchConfig(c => { c.manual_profile = i; c.manual_set_at = Math.floor(Date.now() / 1000); }),
+    }, p.name || `Profile ${i + 1}`)
+  ));
+
+  const back = document.getElementById('back-to-schedule');
+  back.disabled = manual == null;
+  const note = document.getElementById('profile-note');
+  if (manual == null) note.textContent = saved.schedule_enabled ? 'Following the schedule.' : 'Using the default profile.';
+  else note.textContent = saved.schedule_overrides_manual && saved.schedule_enabled
+    ? 'Manual pick, until the next schedule slot starts.'
+    : 'Manual pick, held until you go back to the schedule.';
+
+  document.getElementById('sw-enabled').checked = !!saved.control_enabled;
+  document.getElementById('sw-schedule').checked = !!saved.schedule_enabled;
+  document.getElementById('sw-override').checked = !!saved.schedule_overrides_manual;
+  document.getElementById('sel-gap').value = String(saved.min_gap_seconds || 180);
+}
+
+document.getElementById('back-to-schedule').addEventListener('click', () => patchConfig(c => { c.manual_profile = null; }));
+document.getElementById('sw-enabled').addEventListener('change', (e) => patchConfig(c => { c.control_enabled = e.target.checked; }));
+document.getElementById('sw-schedule').addEventListener('change', (e) => patchConfig(c => { c.schedule_enabled = e.target.checked; }));
+document.getElementById('sw-override').addEventListener('change', (e) => patchConfig(c => { c.schedule_overrides_manual = e.target.checked; }));
+document.getElementById('sel-gap').addEventListener('change', (e) => patchConfig(c => { c.min_gap_seconds = parseInt(e.target.value, 10); }));
+
+// ---------- Profile editor ----------
+function profileOptions() {
+  return draft.profiles.map((p, i) => [String(i), p.name || `Profile ${i + 1}`]);
+}
+
+function renderEditor() {
+  if (!draft) return;
+  const sel = document.getElementById('edit-profile-select');
+  sel.replaceChildren(...profileOptions().map(([v, l]) => el('option', { value: v }, l)));
+  sel.value = String(editIdx);
+
+  const p = draft.profiles[editIdx];
+  const host = document.getElementById('profile-editor');
+  host.replaceChildren();
+  if (!p) return;
+  p.base = p.base || { power: true, mode: 'cool', temp: 22, fan: 'low' };
+  p.rules = p.rules || [];
+
+  host.append(el('div', { class: 'row' },
+    el('span', { class: 'lbl', style: 'font-size:13px;' }, 'Name'),
+    el('input', {
+      class: 'ac-input txt', type: 'text', value: p.name || '',
+      oninput: (e) => { p.name = e.target.value; setDirty(true); },
+      onchange: () => { renderEditorSelects(); },
+    })
+  ));
+
+  host.append(el('h3', { style: 'font-size:12px;color:var(--muted);margin:12px 0 6px;' }, 'Starting state when this profile begins'));
+  const b = p.base;
+  host.append(el('div', { class: 'rule-box' },
+    selectEl([['true', 'AC on'], ['false', 'AC off']], String(b.power !== false), v => { b.power = v === 'true'; setDirty(true); }),
+    selectEl(MODE_OPTS, b.mode || 'cool', v => { b.mode = v; setDirty(true); }),
+    el('input', { class: 'ac-input num', type: 'number', min: 16, max: 31, step: 0.5, value: b.temp ?? 22,
+      onchange: (e) => { b.temp = clampTemp(e.target.value); e.target.value = b.temp; setDirty(true); } }),
+    el('span', { class: 'lbl' }, '\u00b0C'),
+    selectEl(FAN_OPTS, b.fan || 'low', v => { b.fan = v; setDirty(true); })
+  ));
+
+  host.append(el('h3', { style: 'font-size:12px;color:var(--muted);margin:12px 0 6px;' }, 'Rules (if \u2192 then)'));
+  p.rules.forEach((r, ri) => host.append(ruleRow(p, r, ri)));
+  host.append(el('button', { class: 'btn small', onclick: () => {
+    p.rules.push({ sensor: 'temp', op: '>=', value: 22.5, set: { power: true } });
+    setDirty(true); renderEditor();
+  } }, '+ Add rule'));
+}
+
+function renderEditorSelects() {
+  // names changed: refresh dropdowns that list profile names without rebuilding the editor
+  const sel = document.getElementById('edit-profile-select');
+  sel.replaceChildren(...profileOptions().map(([v, l]) => el('option', { value: v }, l)));
+  sel.value = String(editIdx);
+  renderSchedule();
+}
+
+function clampTemp(v) {
+  let n = parseFloat(v);
+  if (isNaN(n)) n = 22;
+  return Math.min(31, Math.max(16, Math.round(n * 2) / 2));
+}
+
+function ruleRow(p, r, ri) {
+  r.set = r.set || {};
+  const s = r.set;
+  const setPower = s.power === undefined ? '' : String(s.power);
+  const box = el('div', { class: 'rule-box' });
+  box.append(
+    el('span', { class: 'lbl' }, 'If'),
+    selectEl([['temp', 'temperature'], ['humidity', 'humidity']], r.sensor || 'temp', v => { r.sensor = v; setDirty(true); }),
+    selectEl([['>=', '\u2265'], ['<=', '\u2264']], r.op || '>=', v => { r.op = v; setDirty(true); }),
+    el('input', { class: 'ac-input num', type: 'number', step: 0.1, value: r.value ?? 22,
+      onchange: (e) => { r.value = parseFloat(e.target.value); setDirty(true); } }),
+    el('span', { class: 'lbl' }, 'then'),
+    selectEl([['', 'power: no change'], ['true', 'turn on'], ['false', 'turn off']], setPower, v => {
+      if (v === '') delete s.power; else s.power = v === 'true';
+      setDirty(true);
+    }),
+    selectEl([['', 'mode: no change'], ...MODE_OPTS], s.mode || '', v => {
+      if (v === '') delete s.mode; else s.mode = v;
+      setDirty(true);
+    }),
+    el('input', { class: 'ac-input num', type: 'number', min: 16, max: 31, step: 0.5, placeholder: 'temp', value: s.temp ?? '',
+      onchange: (e) => {
+        if (e.target.value === '') delete s.temp;
+        else { s.temp = clampTemp(e.target.value); e.target.value = s.temp; }
+        setDirty(true);
+      } }),
+    selectEl([['', 'fan: no change'], ...FAN_OPTS], s.fan || '', v => {
+      if (v === '') delete s.fan; else s.fan = v;
+      setDirty(true);
+    }),
+    el('button', { class: 'btn small danger', onclick: () => { p.rules.splice(ri, 1); setDirty(true); renderEditor(); } }, 'Remove')
+  );
+  return box;
+}
+
+document.getElementById('edit-profile-select').addEventListener('change', (e) => {
+  editIdx = parseInt(e.target.value, 10);
+  renderEditor();
+});
+
+document.getElementById('add-profile').addEventListener('click', () => {
+  if (!draft) return;
+  draft.profiles.push({ name: `Profile ${draft.profiles.length + 1}`, base: { power: true, mode: 'cool', temp: 22, fan: 'low' }, rules: [] });
+  editIdx = draft.profiles.length - 1;
+  setDirty(true);
+  renderEditor();
+  renderSchedule();
+});
+
+document.getElementById('del-profile').addEventListener('click', () => {
+  if (!draft) return;
+  if (draft.profiles.length <= 1) { toast('Keep at least one profile.'); return; }
+  const i = editIdx;
+  if (!confirm(`Delete "${draft.profiles[i].name}"? Schedule slots using it are removed too.`)) return;
+  draft.profiles.splice(i, 1);
+  draft.schedule = (draft.schedule || []).filter(s => s.profile !== i).map(s => ({ ...s, profile: s.profile > i ? s.profile - 1 : s.profile }));
+  if (draft.manual_profile === i) draft.manual_profile = null;
+  else if (draft.manual_profile > i) draft.manual_profile -= 1;
+  if (draft.default_profile === i) draft.default_profile = 0;
+  else if (draft.default_profile > i) draft.default_profile -= 1;
+  editIdx = Math.max(0, Math.min(editIdx, draft.profiles.length - 1));
+  setDirty(true);
+  renderEditor();
+  renderSchedule();
+});
+
+// ---------- Schedule editor ----------
+function renderSchedule() {
+  if (!draft) return;
+  draft.schedule = draft.schedule || [];
+
+  const def = document.getElementById('default-profile-select');
+  def.replaceChildren(...profileOptions().map(([v, l]) => el('option', { value: v }, l)));
+  def.value = String(draft.default_profile ?? 0);
+
+  const host = document.getElementById('schedule-editor');
+  host.replaceChildren();
+  draft.schedule.forEach((slot, si) => {
+    slot.days = slot.days || [];
+    const days = el('div', { class: 'day-chips' });
+    DAY_NAMES.forEach((name, d) => {
+      const btn = el('button', { type: 'button', class: slot.days.includes(d) ? 'on' : '' }, name);
+      btn.addEventListener('click', () => {
+        const at = slot.days.indexOf(d);
+        if (at >= 0) slot.days.splice(at, 1); else slot.days.push(d);
+        btn.classList.toggle('on', slot.days.includes(d));
+        setDirty(true);
+      });
+      days.append(btn);
+    });
+    host.append(el('div', { class: 'rule-box' },
+      days,
+      el('input', { class: 'ac-input', type: 'time', value: slot.time || '08:00',
+        onchange: (e) => { slot.time = e.target.value; setDirty(true); } }),
+      el('span', { class: 'lbl' }, 'switch to'),
+      selectEl(profileOptions(), String(slot.profile ?? 0), v => { slot.profile = parseInt(v, 10); setDirty(true); }),
+      el('button', { class: 'btn small danger', onclick: () => { draft.schedule.splice(si, 1); setDirty(true); renderSchedule(); } }, 'Remove')
+    ));
+  });
+  if (!draft.schedule.length) host.append(el('div', { class: 'note' }, 'No slots yet.'));
+}
+
+document.getElementById('default-profile-select').addEventListener('change', (e) => {
+  draft.default_profile = parseInt(e.target.value, 10);
+  setDirty(true);
+});
+document.getElementById('add-slot').addEventListener('click', () => {
+  if (!draft) return;
+  draft.schedule.push({ days: [1, 2, 3, 4, 5], time: '08:00', profile: 0 });
+  setDirty(true);
+  renderSchedule();
+});
+
+document.getElementById('save-config').addEventListener('click', async () => {
+  if (!draft) return;
+  const row = await fetchConfig();
+  if (!row) { toast('Could not load the current config'); return; }
+  const c = row.config;
+  c.profiles = draft.profiles;
+  c.schedule = draft.schedule;
+  c.default_profile = draft.default_profile;
+  c.manual_profile = draft.manual_profile ?? null;
+  if (await writeConfig(c)) {
+    saved = c;
+    draft = clone(c);
+    setDirty(false);
+    renderQuick(); renderEditor(); renderSchedule();
+    toast('Saved. The ESP32 picks it up within about 5 seconds.');
+  }
+});
+
+window.addEventListener('beforeunload', (e) => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
 // ---------- Live readings (instant, via Supabase Realtime broadcast) ----------
 const liveBadge = document.getElementById('live-badge');
+
 const liveChannel = sb.channel(`live-${DEVICE_ID}`);
 liveChannel
   .on('broadcast', { event: 'reading' }, ({ payload }) => {
-    document.getElementById('cur-temp').textContent = payload.temperature_c.toFixed(1);
-    document.getElementById('cur-humidity').textContent = payload.humidity_pct.toFixed(1);
+    if (typeof payload.temperature_c === 'number') document.getElementById('cur-temp').textContent = payload.temperature_c.toFixed(1);
+    if (typeof payload.humidity_pct === 'number') document.getElementById('cur-humidity').textContent = payload.humidity_pct.toFixed(1);
     liveBadge.style.display = 'inline-flex';
+
+    if (payload.ac) {
+      const prevIdx = liveAc ? liveAc.profile_idx : null;
+      liveAc = payload.ac;
+      renderStatus();
+      if (saved && prevIdx !== liveAc.profile_idx) renderQuick();
+    }
   })
   .subscribe();
 
-// ---------- Graph logging interval (writes to device_settings for the ESP32 to pick up) ----------
-const intervalSelect = document.getElementById('interval-select');
+// Pick up changes made from another device while the page is open
+setInterval(() => { if (!dirty) loadAcConfig(); }, 30000);
 
+// ---------- Graph logging interval (writes to device_settings for the ESP32 to pick up) ----------
 async function loadCurrentInterval() {
   const { data } = await sb
     .from('device_settings')
@@ -470,6 +1027,7 @@ async function loadCurrentInterval() {
 }
 
 intervalSelect.addEventListener('change', async () => {
+  if (!loggedIn) return;
   const seconds = parseInt(intervalSelect.value, 10);
   await sb.from('device_settings').upsert({
     device_id: DEVICE_ID,
@@ -479,6 +1037,8 @@ intervalSelect.addEventListener('change', async () => {
 });
 
 loadCurrentInterval();
+loadAcConfig();
+sb.auth.getSession().then(({ data }) => applyAuthState(data.session));
 
 initCharts();
 loadReadings();
