@@ -342,7 +342,7 @@
         <label class="toggle-row"><input type="checkbox" id="sw-schedule"> <span>Use the schedule</span></label>
         <label class="toggle-row"><input type="checkbox" id="sw-override"> <span>Let the schedule override my manual pick <span class="sub">(off = my pick stays until I choose &ldquo;Back to schedule&rdquo;)</span></span></label>
         <div class="row">
-          <span class="lbl" style="font-size:13px;">Min gap between on/off commands</span>
+          <span class="lbl" style="font-size:13px;">Min OFF time before turning back on</span>
           <select class="ac-field" id="sel-gap">
             <option value="60">1 min</option>
             <option value="120">2 min</option>
@@ -350,6 +350,16 @@
             <option value="300">5 min</option>
             <option value="600">10 min</option>
             <option value="900">15 min</option>
+          </select>
+        </div>
+        <div class="row">
+          <span class="lbl" style="font-size:13px;">Min ON time before turning off</span>
+          <select class="ac-field" id="sel-on">
+            <option value="0">None</option>
+            <option value="30">30 sec</option>
+            <option value="60">1 min</option>
+            <option value="120">2 min</option>
+            <option value="180">3 min</option>
           </select>
         </div>
       </div>
@@ -722,7 +732,7 @@ async function patchConfig(fn) {
   if (await writeConfig(c)) {
     saved = c;
     if (draft) {
-      for (const k of ['control_enabled', 'schedule_enabled', 'schedule_overrides_manual', 'min_gap_seconds', 'manual_profile', 'manual_set_at']) draft[k] = c[k];
+      for (const k of ['control_enabled', 'schedule_enabled', 'schedule_overrides_manual', 'min_gap_seconds', 'min_on_seconds', 'manual_profile', 'manual_set_at']) draft[k] = c[k];
     }
     renderQuick();
     toast('Saved. The ESP32 picks it up within about 5 seconds.');
@@ -762,7 +772,7 @@ function renderStatus() {
   box.append(el('div', { class: 'muted' }, state + ' (IR is one-way, so this is what was sent, not confirmed)'));
 
   if (a.control && a.pending && a.cooldown > 0) {
-    box.append(el('div', { class: 'muted' }, `Power change waiting on the minimum gap: ${a.cooldown}s left`));
+    box.append(el('div', { class: 'muted' }, `Power change waiting on the compressor protection timer: ${a.cooldown}s left`));
   }
   if (!a.control) box.append(el('div', { class: 'muted' }, 'Paused: the ESP32 is tracking temperature but not sending anything to the AC.'));
   if (!a.time_ok) box.append(el('div', { class: 'muted' }, 'Clock not synced yet, so schedule slots are ignored for now.'));
@@ -793,6 +803,7 @@ function renderQuick() {
   document.getElementById('sw-schedule').checked = !!saved.schedule_enabled;
   document.getElementById('sw-override').checked = !!saved.schedule_overrides_manual;
   document.getElementById('sel-gap').value = String(saved.min_gap_seconds || 180);
+  document.getElementById('sel-on').value = String(saved.min_on_seconds ?? 30);
 }
 
 document.getElementById('back-to-schedule').addEventListener('click', () => patchConfig(c => { c.manual_profile = null; }));
@@ -800,6 +811,7 @@ document.getElementById('sw-enabled').addEventListener('change', (e) => patchCon
 document.getElementById('sw-schedule').addEventListener('change', (e) => patchConfig(c => { c.schedule_enabled = e.target.checked; }));
 document.getElementById('sw-override').addEventListener('change', (e) => patchConfig(c => { c.schedule_overrides_manual = e.target.checked; }));
 document.getElementById('sel-gap').addEventListener('change', (e) => patchConfig(c => { c.min_gap_seconds = parseInt(e.target.value, 10); }));
+document.getElementById('sel-on').addEventListener('change', (e) => patchConfig(c => { c.min_on_seconds = parseInt(e.target.value, 10); }));
 
 // ---------- Profile editor ----------
 function profileOptions() {
